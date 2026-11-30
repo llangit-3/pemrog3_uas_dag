@@ -9,9 +9,8 @@ from airflow.decorators import dag, task
 from airflow.exceptions import AirflowFailException
 
 # ---------- Konfigurasi ----------
-OUTPUT_DIR = Path(
-    os.environ.get("BMKG_OUTPUT_DIR", "/opt/airflow/dags/output_project_bmkg")
-)
+PROJECT_DIR = Path(__file__).resolve().parents[1]
+OUTPUT_DIR = Path(os.environ.get("BMKG_OUTPUT_DIR", PROJECT_DIR / "data"))
 DB_FILE = OUTPUT_DIR / "cuaca_surabaya.db"
 
 # Batas ambang cuaca ekstrem

@@ -14,10 +14,9 @@ from airflow.exceptions import AirflowFailException
 from airflow.operators.trigger_dagrun import TriggerDagRunOperator
 
 # ---------- Konfigurasi ----------
-PROJECT_DIR = Path(__file__).resolve().parents[1]   # di Docker: /opt/airflow
-OUTPUT_DIR = Path(
-    os.environ.get("BMKG_OUTPUT_DIR", "/opt/airflow/dags/output_project_bmkg")
-)
+PROJECT_DIR = Path(__file__).resolve().parents[1]   # root repo (lokal) atau /opt/airflow (Docker)
+# Jika BMKG_OUTPUT_DIR diisi, dipakai. Jika tidak, output masuk ke <repo>/data/
+OUTPUT_DIR = Path(os.environ.get("BMKG_OUTPUT_DIR", PROJECT_DIR / "data"))
 RAW_DIR = OUTPUT_DIR / "raw"
 PROCESSED_DIR = OUTPUT_DIR / "processed"
 DB_FILE = OUTPUT_DIR / "cuaca_surabaya.db"
